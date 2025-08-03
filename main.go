@@ -8,10 +8,12 @@ import (
 	"gorm.io/gorm"
 )
 
+var database *gorm.DB
+
 func main() {
 	app := fiber.New()
 
-	var database *gorm.DB = db.InitDB()
+	database = db.InitDB()
 
 	routes.SetupRoutes(app, database)
 
