@@ -23,8 +23,6 @@ func InitDB() *gorm.DB {
 	port := os.Getenv("DB_PORT")
 	sslmode := os.Getenv("DB_SSLMODE")
 
-	fmt.Printf("host=%s user=%s password=%s dbname=%s port=%s sslmode=%s",
-		host, user, password, dbname, port, sslmode)
 	dsn := fmt.Sprintf("host=%s user=%s password=%s dbname=%s port=%s sslmode=%s",
 		host, user, password, dbname, port, sslmode)
 
@@ -33,7 +31,7 @@ func InitDB() *gorm.DB {
 		panic(fmt.Sprintf("failed to connect database: %v", err))
 	}
 
-	err = db.AutoMigrate(&models.Task{})
+	err = db.AutoMigrate(&models.Task{}, &models.User{})
 	if err != nil {
 		panic(fmt.Sprintf("failed to auto-migrate: %v", err))
 	}
